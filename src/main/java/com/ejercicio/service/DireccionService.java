@@ -1,6 +1,7 @@
 package com.ejercicio.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -57,7 +58,10 @@ public class DireccionService implements IDireccionService{
 		}
 		
 		repo.deleteById(id);
-		
+	}
+	
+	public Optional<DireccionDTO> buscarDireccionPorId(Long id){
+		return repo.findById(id).map(Mapper::toDTO);
 	}
 
 }

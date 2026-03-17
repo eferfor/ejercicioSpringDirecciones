@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import com.ejercicio.domain.entity.Cliente;
 import com.ejercicio.service.IClienteService;
+import com.ejercicio.service.IDireccionService;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -17,18 +18,18 @@ public class ClienteItemWriter implements ItemWriter<Cliente>{
 	@Autowired
 	private IClienteService clienteService;
 	
+	@Autowired
+	private IDireccionService direccionService;
+	
 	@Override
 	public void write(Chunk<? extends Cliente> chunk) throws Exception {
 		
 		chunk.forEach(cliente -> {
-			if(cliente.getId() == 1) {
-				log.info("Dirección de " + cliente.getNombre() + " encontrada");
-				cliente.setDireccion("abc");
-				cliente.setCodigoPostal(123);
-				clienteService.guardarCliente(cliente);
-			}else {
-				log.info("Dirección de " + cliente.getNombre() + " no encontrada");
-			}
+			String dirActual = direccionService.buscarDireccionPorId(cliente.getId()).get().getDireccion();
+			int cpActual = direccionService.buscarDireccionPorId(cliente.getId()).get().getCodigoPostal();
+			cliente.setDireccion(dirActual);
+			cliente.setCodigoPostal(cpActual);
+			clienteService.guardarCliente(cliente);
 		});
 		
 	}

@@ -24,21 +24,5 @@ public class EjercicioSpringBatchApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(EjercicioSpringBatchApplication.class, args);
 	}
-
-	
-	// Esto hace que no funcione la API????
-	/*
-	@Bean
-	CommandLineRunner init() {
-		return args -> {
-			JobParameters jobParameters = new JobParametersBuilder()
-					.addString("name", "chunk")
-					.addLong("id", System.currentTimeMillis())
-					.addDate("date", new Date())
-					.toJobParameters();
-			
-			jobOperator.start(job, jobParameters);
-		};
-	}*/
 	
 }

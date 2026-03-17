@@ -11,6 +11,8 @@ import org.springframework.batch.infrastructure.item.ItemReader;
 import org.springframework.batch.infrastructure.item.ItemWriter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.task.TaskExecutor;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.transaction.PlatformTransactionManager;
 
 import com.ejercicio.batch.steps.ClienteItemProcessor;
@@ -29,6 +31,16 @@ public class BatchConfig{
 	
 	@Bean ClienteItemProcessor itemProcessor() {
 		return new ClienteItemProcessor();
+	}
+	
+	@Bean
+	public TaskExecutor taskExecutor() {
+		ThreadPoolTaskExecutor taskExecutor = new ThreadPoolTaskExecutor();
+		taskExecutor.setCorePoolSize(1);
+		taskExecutor.setMaxPoolSize(5);
+		taskExecutor.setQueueCapacity(5);
+		taskExecutor.initialize();
+		return taskExecutor;
 	}
 	
 	@Bean

@@ -38,11 +38,17 @@ public class DireccionController {
 		@ApiResponse(responseCode = "200",
 				content = {@Content(mediaType = "application/json",
 				schema = @Schema(implementation = DireccionDTO.class))}),
+		@ApiResponse(responseCode = "204",
+		content = @Content),
 	})
 	@Operation(summary = "Obtener la lista de direcciones de clientes")
 	@GetMapping
 	public ResponseEntity<List<DireccionDTO>> listarDirecciones(){
-		return ResponseEntity.ok(dirService.listarDirecciones());
+		try{
+			return ResponseEntity.ok(dirService.listarDirecciones());
+		}catch(Exception e) {
+			return ResponseEntity.noContent().build();
+		}
 	}
 	
 	// GET por id
@@ -57,7 +63,12 @@ public class DireccionController {
 	@Operation(summary = "Obtener la dirección de un cliente específico")
 	@GetMapping("/{id}")
 	public ResponseEntity<DireccionDTO> detalleDireccion(@PathVariable Long id){
-		return ResponseEntity.ok(dirService.listarDireccionDetalle(id));
+		try {
+			return ResponseEntity.ok(dirService.listarDireccionDetalle(id));
+		}catch(Exception e) {
+			return ResponseEntity.notFound().build();
+		}
+		
 	}
 	
 	// POST crear
@@ -86,9 +97,14 @@ public class DireccionController {
 		description = "Error en la actualización"),
 	})
 	@Operation(summary = "Actualizar dirección")
-	@PutMapping
+	@PutMapping("/{id}")
 	public ResponseEntity<DireccionDTO> actualizarDireccion(@PathVariable Long id, @RequestBody DireccionDTO dto){
-		return ResponseEntity.ok(dirService.actualizarDireccion(id, dto));
+		try {
+			return ResponseEntity.ok(dirService.actualizarDireccion(id, dto));
+		}catch(Exception e) {
+			return ResponseEntity.notFound().build();
+		}
+		
 	}
 	
 	// DELETE borrar
@@ -101,10 +117,15 @@ public class DireccionController {
 		description = "Dirección no encontrada"),
 	})
 	@Operation(summary = "Borrar dirección")
-	@DeleteMapping
+	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> borrarDireccion(@PathVariable Long id){
-		dirService.borrarDireccion(id);
-		return ResponseEntity.ok(null);
+		try {
+			dirService.borrarDireccion(id);
+		}catch(Exception e) {
+			return ResponseEntity.notFound().build();
+		}
+		
+		return ResponseEntity.noContent().build();
 	}
 
 }

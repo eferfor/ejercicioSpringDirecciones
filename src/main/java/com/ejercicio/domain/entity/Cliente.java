@@ -20,6 +20,7 @@ public class Cliente {
 
 	@Id
 	// @GeneratedValue(strategy = GenerationType.IDENTITY)
+	// El ID ya viene dado en el CSV!
 	private Long id;
 	
 	@NotNull @NotEmpty
