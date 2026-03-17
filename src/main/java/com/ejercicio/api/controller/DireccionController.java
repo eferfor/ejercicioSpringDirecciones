@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.ejercicio.api.dto.CrearDireccionDTO;
 import com.ejercicio.api.dto.DireccionDTO;
 import com.ejercicio.service.IDireccionService;
 
@@ -82,7 +83,7 @@ public class DireccionController {
 	})
 	@Operation(summary = "Crear dirección")
 	@PostMapping
-	public ResponseEntity<DireccionDTO> crearDireccion(@RequestBody DireccionDTO dto){
+	public ResponseEntity<DireccionDTO> crearDireccion(@RequestBody CrearDireccionDTO dto){
 		DireccionDTO creado = dirService.crearDireccion(dto);
 		return ResponseEntity.created(URI.create("/api/direcciones" + creado.getId())).body(creado);
 	}

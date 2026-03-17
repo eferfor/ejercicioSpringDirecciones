@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.ejercicio.api.dto.CrearDireccionDTO;
 import com.ejercicio.api.dto.DireccionDTO;
 import com.ejercicio.api.mapper.Mapper;
 import com.ejercicio.domain.entity.Direccion;
@@ -31,7 +32,7 @@ public class DireccionService implements IDireccionService{
 	}
 
 	@Override
-	public DireccionDTO crearDireccion(DireccionDTO dirDTO) {
+	public DireccionDTO crearDireccion(CrearDireccionDTO dirDTO) {
 		var dir = Direccion.builder()
 				.direccion(dirDTO.getDireccion())
 				.codigoPostal(dirDTO.getCodigoPostal())
