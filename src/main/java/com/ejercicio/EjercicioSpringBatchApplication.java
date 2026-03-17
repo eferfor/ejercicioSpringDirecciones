@@ -25,6 +25,9 @@ public class EjercicioSpringBatchApplication {
 		SpringApplication.run(EjercicioSpringBatchApplication.class, args);
 	}
 
+	
+	// Esto hace que no funcione la API????
+	/*
 	@Bean
 	CommandLineRunner init() {
 		return args -> {
@@ -36,6 +39,6 @@ public class EjercicioSpringBatchApplication {
 			
 			jobOperator.start(job, jobParameters);
 		};
-	}
+	}*/
 	
 }

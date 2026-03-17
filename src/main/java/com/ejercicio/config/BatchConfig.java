@@ -14,13 +14,22 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.transaction.PlatformTransactionManager;
 
 import com.ejercicio.batch.steps.ClienteItemProcessor;
+import com.ejercicio.batch.steps.ClienteItemWriter;
 import com.ejercicio.domain.entity.Cliente;
 
 
 @Configuration
-@EnableBatchProcessing
+// @EnableBatchProcessing
 @EnableJdbcJobRepository
-public class BatchConfig {
+public class BatchConfig{
+	
+	@Bean ClienteItemWriter itemWriter() {
+		return new ClienteItemWriter();
+	}
+	
+	@Bean ClienteItemProcessor itemProcessor() {
+		return new ClienteItemProcessor();
+	}
 	
 	@Bean
 	public Step readFile(JobRepository jobRepository,

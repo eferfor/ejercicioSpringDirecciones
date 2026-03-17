@@ -5,7 +5,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -20,7 +19,7 @@ import lombok.Setter;
 public class Cliente {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	// @GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	
 	@NotNull @NotEmpty
@@ -33,8 +32,7 @@ public class Cliente {
 	@NotNull @NotEmpty
 	private String direccion;
 	
-	@NotNull @NotEmpty
+	@NotNull
 	@Column(name = "codigo_postal")
-	@Digits(integer=5, fraction=0)
 	private int codigoPostal;
 }

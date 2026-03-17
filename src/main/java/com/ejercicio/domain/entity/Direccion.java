@@ -28,8 +28,7 @@ public class Direccion {
 	@NotNull @NotEmpty
 	private String direccion;
 	
-	@NotNull @NotEmpty
+	@NotNull
 	@Column(name = "codigo_postal")
-	@Digits(integer=5, fraction=0)
 	private int codigoPostal;
 }

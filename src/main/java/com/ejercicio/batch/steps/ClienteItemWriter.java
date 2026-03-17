@@ -20,18 +20,14 @@ public class ClienteItemWriter implements ItemWriter<Cliente>{
 	@Override
 	public void write(Chunk<? extends Cliente> chunk) throws Exception {
 		
-		// Para mostrar en el log
-		//chunk.forEach(cliente -> cliente.toString());
-		
-		// TODO: si la dirección no es válida, marcarlo en el log 
-		
-		//clienteService.guardarTodos(new ArrayList<>(chunk.getItems()));
-		
 		chunk.forEach(cliente -> {
-			if(cliente.getNombre() == "Ana Lopez") {
-				cliente.setDireccion(null);
-				cliente.setCodigoPostal(00000);
-				clienteService.
+			if(cliente.getId() == 1) {
+				log.info("Dirección de " + cliente.getNombre() + " encontrada");
+				cliente.setDireccion("abc");
+				cliente.setCodigoPostal(123);
+				clienteService.guardarCliente(cliente);
+			}else {
+				log.info("Dirección de " + cliente.getNombre() + " no encontrada");
 			}
 		});
 		

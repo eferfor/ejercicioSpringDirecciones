@@ -14,11 +14,16 @@ import org.springframework.core.io.ClassPathResource;
 
 import com.ejercicio.domain.entity.Cliente;
 
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
 @Configuration
 public class ClienteItemReader {
 
 	@Bean
 	public FlatFileItemReader<Cliente> ClienteReader(){
+		
+		log.info("leyendo");
 		
 		return new FlatFileItemReaderBuilder<Cliente>()
 				.name("readClientes")
