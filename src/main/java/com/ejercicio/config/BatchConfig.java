@@ -4,6 +4,9 @@ import org.springframework.batch.core.configuration.annotation.EnableBatchProces
 import org.springframework.batch.core.configuration.annotation.EnableJdbcJobRepository;
 import org.springframework.batch.core.job.Job;
 import org.springframework.batch.core.job.builder.JobBuilder;
+import org.springframework.batch.core.job.parameters.RunIdIncrementer;
+import org.springframework.batch.core.launch.JobOperator;
+import org.springframework.batch.core.launch.support.JobOperatorFactoryBean;
 import org.springframework.batch.core.repository.JobRepository;
 import org.springframework.batch.core.step.Step;
 import org.springframework.batch.core.step.builder.StepBuilder;
@@ -62,9 +65,18 @@ public class BatchConfig{
 	public Job job(JobRepository jobRepository, Step readFile) {
 		
 		return new JobBuilder("readFileWithChunk", jobRepository)
+				.incrementer(new RunIdIncrementer())
 				.start(readFile)
 				.build();
 		
+	}
+	
+	@Bean(name = "customJobOperator")
+	public JobOperatorFactoryBean customJobOperator(JobRepository jobRepository, TaskExecutor taskExecutor) throws Exception{
+		JobOperatorFactoryBean factory = new JobOperatorFactoryBean();
+		factory.setJobRepository(jobRepository);
+		factory.setTaskExecutor(taskExecutor);
+		return factory;		
 	}
 
 }
