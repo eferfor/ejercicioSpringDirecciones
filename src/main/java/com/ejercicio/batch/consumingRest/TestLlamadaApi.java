@@ -7,11 +7,12 @@ import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
 @Component
-public class LlamadaApi {
-
+public class TestLlamadaApi {
+	// Llamada de prueba para probar la API
+	
 	private final DireccionesClient client;
 	
-	public LlamadaApi(DireccionesClient client) {
+	public TestLlamadaApi(DireccionesClient client) {
 		this.client = client;
 	}
 	

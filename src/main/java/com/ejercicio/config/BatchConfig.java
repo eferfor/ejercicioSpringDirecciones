@@ -18,6 +18,8 @@ import org.springframework.core.task.TaskExecutor;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.transaction.PlatformTransactionManager;
 
+import com.ejercicio.batch.consumingRest.DireccionesClient;
+import com.ejercicio.batch.dto.ClienteDTOCompleto;
 import com.ejercicio.batch.steps.ClienteItemProcessor;
 import com.ejercicio.batch.steps.ClienteItemWriter;
 import com.ejercicio.domain.entity.Cliente;
@@ -32,8 +34,8 @@ public class BatchConfig{
 		return new ClienteItemWriter();
 	}
 	
-	@Bean ClienteItemProcessor itemProcessor() {
-		return new ClienteItemProcessor();
+	@Bean ClienteItemProcessor itemProcessor(DireccionesClient direcciones) {
+		return new ClienteItemProcessor(direcciones);
 	}
 	
 	@Bean
@@ -50,21 +52,22 @@ public class BatchConfig{
 	public Step readFile(JobRepository jobRepository,
 			PlatformTransactionManager transactionManager,
 			ItemReader<Cliente> itemReader,
-			ItemWriter<Cliente> itemWriter,
+			ClienteItemWriter itemWriter,
 			ClienteItemProcessor itemProcessor) {
 		
-		return new StepBuilder("readFileWithChunk", jobRepository)
-				.<Cliente, Cliente>chunk(10).transactionManager(transactionManager)
+		return new StepBuilder("completarDirecciones", jobRepository)
+				.<Cliente, ClienteDTOCompleto>chunk(10).transactionManager(transactionManager)
 				.reader(itemReader)
 				.processor(itemProcessor)
 				.writer(itemWriter)
+				.listener(itemProcessor)
 				.build();
 	}
 	
 	@Bean
 	public Job job(JobRepository jobRepository, Step readFile) {
 		
-		return new JobBuilder("readFileWithChunk", jobRepository)
+		return new JobBuilder("completarDirecciones", jobRepository)
 				.incrementer(new RunIdIncrementer())
 				.start(readFile)
 				.build();

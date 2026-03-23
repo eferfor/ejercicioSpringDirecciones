@@ -14,18 +14,18 @@ public class BatchController {
 
 	private final JobOperator jobOperator;
 	private final JobRepository jobRepository;
-	private final Job readFileWithChunkJob;
+	private final Job completarDirJob;
 
-	public BatchController(@Qualifier("customJobOperator") JobOperator jobOperator, JobRepository jobRepository, Job readFileWithChunkJob) {
+	public BatchController(@Qualifier("customJobOperator") JobOperator jobOperator, JobRepository jobRepository, Job completarDirJob) {
 		this.jobOperator = jobOperator;
 		this.jobRepository = jobRepository;
-		this.readFileWithChunkJob = readFileWithChunkJob;
+		this.completarDirJob = completarDirJob;
 	}
 	
 	
 	@GetMapping("/launch")
 	public String launch() throws Exception{
-		JobExecution execution = jobOperator.startNextInstance(readFileWithChunkJob);
+		JobExecution execution = jobOperator.startNextInstance(completarDirJob);
 		return "Job lanzado. executionId=" + execution.getId() + ", status=" + execution.getStatus();
 	}
 	
