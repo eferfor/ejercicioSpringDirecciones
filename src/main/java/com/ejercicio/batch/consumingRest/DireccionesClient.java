@@ -22,4 +22,6 @@ public class DireccionesClient {
 				.body(new ParameterizedTypeReference<List<DireccionDTOPeticion>>() {});
 	}
 	
+	
+	
 }

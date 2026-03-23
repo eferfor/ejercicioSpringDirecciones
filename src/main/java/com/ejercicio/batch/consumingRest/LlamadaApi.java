@@ -17,8 +17,14 @@ public class LlamadaApi {
 	
 	@EventListener(ApplicationReadyEvent.class)
 	public void appReady() {
-		List<DireccionDTOPeticion> direcciones = client.listarDirecciones();
-		System.out.println("Direcciones recibidas: " + direcciones);
+		try {
+			// List<DireccionDTOPeticion> direcciones = client.listarDirecciones();
+			var direcciones = client.listarDirecciones();
+			System.out.println("Direcciones recibidas: " + direcciones);
+		}catch(Exception e) {
+			System.err.println("Error llamando a la API: " + e.getMessage());
+		}
+		
 	}
 	
 }
