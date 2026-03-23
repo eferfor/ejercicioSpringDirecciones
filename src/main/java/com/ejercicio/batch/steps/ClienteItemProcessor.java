@@ -18,7 +18,7 @@ public class ClienteItemProcessor implements ItemProcessor<Cliente, Cliente>{
 	@Override
 	public @Nullable Cliente process(Cliente item) throws Exception {
 		
-		if(!direccionService.buscarDireccionPorId(item.getId()).isEmpty()) {
+		if(!direccionService.buscarDireccionPorDni(item.getDni()).isEmpty()) {
 			log.info("Dirección de " + item.getNombre() + " encontrada");
 			return item;
 		}else {

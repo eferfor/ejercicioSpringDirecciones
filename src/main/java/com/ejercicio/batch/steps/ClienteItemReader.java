@@ -39,8 +39,8 @@ public class ClienteItemReader {
 		DefaultLineMapper<Cliente> lineMapper = new DefaultLineMapper<>();
 		DelimitedLineTokenizer lineTokenizer = new DelimitedLineTokenizer();
 		
-		String[] columns = new String[] {"id", "nombre", "email"};
-		int[] indexFields = new int[] {0, 1, 2};
+		String[] columns = new String[] {"id", "dni", "nombre", "email"};
+		int[] indexFields = new int[] {0, 1, 2, 3};
 		
 		lineTokenizer.setNames(columns);
 		lineTokenizer.setIncludedFields(indexFields);

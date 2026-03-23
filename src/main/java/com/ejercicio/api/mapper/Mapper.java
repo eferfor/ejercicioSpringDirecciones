@@ -11,6 +11,7 @@ public class Mapper {
 		
 		return DireccionDTO.builder()
 				.id(c.getId())
+				.dni(c.getDni())
 				.direccion(c.getDireccion())
 				.codigoPostal(c.getCodigoPostal())
 				.build();

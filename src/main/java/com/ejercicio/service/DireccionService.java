@@ -34,6 +34,7 @@ public class DireccionService implements IDireccionService{
 	@Override
 	public DireccionDTO crearDireccion(CrearDireccionDTO dirDTO) {
 		var dir = Direccion.builder()
+				.dni(dirDTO.getDni())
 				.direccion(dirDTO.getDireccion())
 				.codigoPostal(dirDTO.getCodigoPostal())
 				.build();
@@ -46,6 +47,7 @@ public class DireccionService implements IDireccionService{
 		Direccion dir = repo.findById(id)
 				.orElseThrow(() -> new NotFoundExceptionAPI("Dirección no encontrada"));
 		
+		dir.setDni(dirDTO.getDni());
 		dir.setDireccion(dirDTO.getDireccion());
 		dir.setCodigoPostal(dirDTO.getCodigoPostal());
 		
@@ -61,8 +63,8 @@ public class DireccionService implements IDireccionService{
 		repo.deleteById(id);
 	}
 	
-	public Optional<DireccionDTO> buscarDireccionPorId(Long id){
-		return repo.findById(id).map(Mapper::toDTO);
+	public Optional<DireccionDTO> buscarDireccionPorDni(String dni){
+		return repo.findByDni(dni).map(Mapper::toDTO);
 	}
 
 }

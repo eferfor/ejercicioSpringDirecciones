@@ -1,5 +1,5 @@
-id,nombre,email
-1,Ana Lopez,ana.lopez@test.com
-2,John Smith,john.smith@test.com
-3,Carlos Perez,carlos.perez@test.com
-4,Marie Dubois,marie.dubois@test.com
+id,dni,nombre,email
+1,11111111A,Ana Lopez,ana.lopez@test.com
+2,22222222B,John Smith,john.smith@test.com
+3,33333333C,Carlos Perez,carlos.perez@test.com
+4,44444444D,Marie Dubois,marie.dubois@test.com

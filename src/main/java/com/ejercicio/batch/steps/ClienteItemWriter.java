@@ -25,8 +25,8 @@ public class ClienteItemWriter implements ItemWriter<Cliente>{
 	public void write(Chunk<? extends Cliente> chunk) throws Exception {
 		
 		chunk.forEach(cliente -> {
-			String dirActual = direccionService.buscarDireccionPorId(cliente.getId()).get().getDireccion();
-			int cpActual = direccionService.buscarDireccionPorId(cliente.getId()).get().getCodigoPostal();
+			String dirActual = direccionService.buscarDireccionPorDni(cliente.getDni()).get().getDireccion();
+			int cpActual = direccionService.buscarDireccionPorDni(cliente.getDni()).get().getCodigoPostal();
 			cliente.setDireccion(dirActual);
 			cliente.setCodigoPostal(cpActual);
 			clienteService.guardarCliente(cliente);

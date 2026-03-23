@@ -10,6 +10,7 @@ import lombok.Setter;
 @NoArgsConstructor @AllArgsConstructor
 @Builder
 public class CrearDireccionDTO {
+	private String dni;
 	private String direccion;
 	private int codigoPostal;
 }

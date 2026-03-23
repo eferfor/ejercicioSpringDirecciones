@@ -15,6 +15,7 @@ import lombok.Setter;
 public class DireccionDTO {
 	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
 	private Long id;
+	private String dni;
 	private String direccion;
 	private int codigoPostal;
 }

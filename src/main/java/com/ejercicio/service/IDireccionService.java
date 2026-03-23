@@ -10,11 +10,11 @@ public interface IDireccionService {
 
 	List<DireccionDTO> listarDirecciones();
 	DireccionDTO listarDireccionDetalle(Long id);
-	DireccionDTO crearDireccion(CrearDireccionDTO clienteDTO);
-	DireccionDTO actualizarDireccion(Long id, DireccionDTO clienteDTO);
+	DireccionDTO crearDireccion(CrearDireccionDTO dirDTO);
+	DireccionDTO actualizarDireccion(Long id, DireccionDTO dirDTO);
 	void borrarDireccion(Long id);
 	
 	// Para la búsqueda en el batch processor
-	public Optional<DireccionDTO> buscarDireccionPorId(Long id);
+	public Optional<DireccionDTO> buscarDireccionPorDni(String dni);
 	
 }

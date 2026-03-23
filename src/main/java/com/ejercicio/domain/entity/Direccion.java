@@ -25,6 +25,9 @@ public class Direccion {
 	private Long id;
 	
 	@NotNull @NotEmpty
+	private String dni;
+	
+	@NotNull @NotEmpty
 	private String direccion;
 	
 	@NotNull
